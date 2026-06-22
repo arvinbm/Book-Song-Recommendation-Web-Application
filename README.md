@@ -1,6 +1,6 @@
 # Book & Song Recommendation Web Application
 
-An interactive full-stack web application where users can sign up, log in, and recommend books and songs by country. Recommendations are visualized on a 3D interactive WebGL Earth globe — right-click any country to see what others have recommended from that region.
+An interactive full-stack web application where users can sign up, log in, and recommend books and songs by country. Recommendations are visualized on a 3D interactive Earth globe rendered with **three.js** — right-click any country to see what others have recommended from that region.
 
 ![Landing page with 3D Earth globe](public/images/pp-1.png)
 
@@ -8,7 +8,7 @@ An interactive full-stack web application where users can sign up, log in, and r
 
 ## Features
 
-- **3D interactive Earth globe** — rendered with WebGL; left-click and drag to rotate, right-click a country to load its recommendations
+- **3D interactive Earth globe** — rendered with three.js (WebGL); left-click and drag to rotate, right-click a country to load its recommendations
 - **Animated star background** — procedurally generated via custom GLSL vertex and fragment shaders
 - **User authentication** — sign up and log in with username/password stored in `localStorage`
 - **Book & song recommendations** — submit a book or song tied to your account's country
@@ -25,7 +25,7 @@ An interactive full-stack web application where users can sign up, log in, and r
 |---|---|
 | Runtime | Node.js + Express (static file server) |
 | Frontend | Vanilla JavaScript (ES6 modules) |
-| 3D Graphics | WebGL2 + custom GLSL shaders |
+| 3D Graphics | three.js (WebGL) + custom GLSL shaders |
 | Earth Texture | NASA 8K day map + cloud layer |
 | Country Borders | GeoJSON (`countries.geojson`) |
 | Styling | CSS + normalize.css |
@@ -42,7 +42,7 @@ Book-Song-Recommendation-Web-Application/
   public/
     pages/          # HTML pages (index, login, signup, decision, book/song rec & display)
     scripts/        # ES6 module JavaScript
-      earth.js            # WebGL globe geometry, textures, rotation
+      earth.js            # three.js globe geometry, textures, rotation
       display_earth.js    # GeoJSON border rendering + right-click country detection
       stars.js            # Procedural star background (GLSL shaders)
       user.js / user_controller.js
@@ -158,7 +158,7 @@ SongController  →  localStorage.songsArray
 
 Each controller follows the same pattern: the constructor hydrates from storage, `add*()` pushes and re-serializes, and `getAll*()` deserializes on demand. Page state (logged-in username, whether a book/song was just added) is passed between pages via URL query parameters.
 
-The WebGL globe is split across three modules: `earth.js` handles geometry and textures, `display_earth.js` overlays GeoJSON country borders and maps right-click pixel coordinates to country names, and `stars.js` draws the procedural star field as a full-screen quad with a GLSL fragment shader.
+The three.js globe is split across three modules: `earth.js` builds the scene, camera, renderer, and the textured sphere + atmosphere (using `THREE.ShaderMaterial` with custom GLSL shaders), `display_earth.js` overlays GeoJSON country borders and maps right-click pixel coordinates to country names, and `stars.js` draws the procedural star field with a GLSL shader.
 
 ---
 
@@ -167,3 +167,4 @@ The WebGL globe is split across three modules: `earth.js` handles geometry and t
 - Clearing browser storage resets all users, books, and songs — there is no server-side persistence
 - The application is deployed via Azure App Service (see `.github/workflows/`)
 - Earth texture images are from NASA's publicly available 8K surface maps
+
